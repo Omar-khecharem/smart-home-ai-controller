@@ -1,10 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartHome Elite | ESP32 Control</title>
+    <title>Smart Home AI Controller | ESP32 Dashboard</title>
+    <meta name="description" content="AI-powered smart home automation dashboard for ESP32 with real-time sensor monitoring, lighting control, and machine learning climate control.">
+    <meta name="keywords" content="smart home, IoT, ESP32, AI, home automation, dashboard, machine learning">
+    <meta name="author" content="Omar Khecharem">
+    <meta property="og:title" content="Smart Home AI Controller">
+    <meta property="og:description" content="AI-powered IoT home automation with ESP32">
+    <meta property="og:type" content="website">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
         rel="stylesheet">
@@ -59,30 +65,29 @@
                     <span class="text-2xl">🏠</span>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-bold text-slate-800 leading-tight">Maison Intelligente</h1>
-                    <p class="text-sm text-slate-500 font-medium">Contrôle Système ESP32</p>
+                    <h1 class="text-2xl font-bold text-slate-800 leading-tight">Smart Home</h1>
+                    <p class="text-sm text-slate-500 font-medium">ESP32 AI Control System</p>
                 </div>
             </div>
 
             <div id="statusIndicator"
                 class="flex items-center gap-2 px-4 py-2 bg-slate-100 rounded-full border border-slate-200 transition-all duration-300">
                 <span id="statusDot" class="w-2.5 h-2.5 bg-red-500 rounded-full status-pulse"></span>
-                <span id="statusText" class="text-xs font-bold text-slate-600 uppercase tracking-wider">Hors
-                    Ligne</span>
+                <span id="statusText" class="text-xs font-bold text-slate-600 uppercase tracking-wider">Offline</span>
             </div>
         </header>
 
         <section class="mb-8 bg-slate-900 rounded-3xl p-6 text-white shadow-2xl relative overflow-hidden">
             <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div>
-                    <h2 class="text-xl font-bold mb-1">Configuration Réseau 🔗</h2>
-                    <p class="text-slate-400 text-sm">Liez votre interface à l'IP de votre ESP32.</p>
+                    <h2 class="text-xl font-bold mb-1">Network Configuration 🔗</h2>
+                    <p class="text-slate-400 text-sm">Link the dashboard to your ESP32's IP address.</p>
                 </div>
                 <div class="flex w-full md:w-auto gap-2">
                     <input type="text" id="espIP" value="192.168.1.100"
                         class="flex-1 md:w-64 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-400 transition-all">
                     <button onclick="connectToESP32()"
-                        class="bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-xl font-bold active:scale-95 transition-all">Connecter</button>
+                        class="bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-xl font-bold active:scale-95 transition-all">Connect</button>
                 </div>
             </div>
         </section>
@@ -98,16 +103,16 @@
                             style="background-image: url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=800');">
                             <div class="absolute top-4 left-4 flex gap-2 z-10">
                                 <span
-                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">Salon</span>
+                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">Living</span>
                                 <span
-                                    class="bg-orange-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">Lumière</span>
+                                    class="bg-orange-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">Light</span>
                             </div>
                             <div class="absolute inset-0 flex items-center justify-center bg-black/10">
                                 <button onclick="toggleLED('led1')"
                                     class="bg-white p-4 rounded-3xl shadow-2xl transform transition-all active:scale-90 flex flex-col items-center min-w-[130px]">
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase mb-1">État Lampe</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase mb-1">Lamp State</span>
                                     <span id="room-led1-btn-text"
-                                        class="bg-slate-200 text-slate-600 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider">Éteint</span>
+                                        class="bg-slate-200 text-slate-600 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider">OFF</span>
                                 </button>
                             </div>
                         </div>
@@ -117,16 +122,16 @@
                             style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=800');">
                             <div class="absolute top-4 left-4 flex gap-2 z-10">
                                 <span
-                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">Chambre</span>
+                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">Bedroom</span>
                                 <span
-                                    class="bg-indigo-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">Master</span>
+                                    class="bg-indigo-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">Light</span>
                             </div>
                             <div class="absolute inset-0 flex items-center justify-center bg-black/10">
                                 <button onclick="toggleLED('led2')"
                                     class="bg-white p-4 rounded-3xl shadow-2xl transform transition-all active:scale-90 flex flex-col items-center min-w-[130px]">
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase mb-1">Ambiance</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase mb-1">Lamp State</span>
                                     <span id="room-led2-btn-text"
-                                        class="bg-slate-200 text-slate-600 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider">Éteint</span>
+                                        class="bg-slate-200 text-slate-600 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider">OFF</span>
                                 </button>
                             </div>
                         </div>
@@ -137,16 +142,16 @@
 
                             <div class="absolute top-4 left-4 flex gap-2 z-10">
                                 <span
-                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">Salon</span>
+                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">Living</span>
                                 <span id="ac-badge"
-                                    class="bg-slate-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg uppercase">Clim:
+                                    class="bg-slate-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg uppercase">AC:
                                     OFF</span>
                             </div>
 
                             <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/10">
                                 <button onclick="toggleAC()"
                                     class="bg-white p-4 rounded-3xl shadow-2xl transform transition-all active:scale-90 flex flex-col items-center min-w-[130px]">
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase mb-1">Température</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase mb-1">Temperature</span>
                                     <span id="ac-temp-val"
                                         class="bg-slate-200 text-slate-600 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider">OFF</span>
                                 </button>
@@ -154,12 +159,12 @@
                                 <div class="flex gap-2">
                                     <div
                                         class="bg-black/60 backdrop-blur px-3 py-2 rounded-2xl text-center border border-white/20 min-w-[70px]">
-                                        <p class="text-[8px] text-slate-300 uppercase font-bold">Humidité</p>
+                                        <p class="text-[8px] text-slate-300 uppercase font-bold">Humidity</p>
                                         <p class="text-xs text-white font-black">45%</p>
                                     </div>
                                     <div
                                         class="bg-black/60 backdrop-blur px-3 py-2 rounded-2xl text-center border border-white/20 min-w-[70px]">
-                                        <p class="text-[8px] text-slate-300 uppercase font-bold">Vitesse</p>
+                                        <p class="text-[8px] text-slate-300 uppercase font-bold">Fan Speed</p>
                                         <p class="text-xs text-white font-black">Auto</p>
                                     </div>
                                 </div>
@@ -173,22 +178,22 @@
                             <div class="absolute inset-0 bg-slate-900/40"></div>
                             <div class="absolute top-4 left-4 flex gap-2 z-10">
                                 <span
-                                    class="bg-white px-3 py-1 rounded-full text-[10px] font-black uppercase shadow-lg">Cuisine</span>
+                                    class="bg-white px-3 py-1 rounded-full text-[10px] font-black uppercase shadow-lg">Kitchen</span>
                                 <span
-                                    class="bg-red-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">Sécurité
-                                    Gaz OK</span>
+                                    class="bg-red-500 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">Gas
+                                    Safe</span>
                             </div>
                             <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
                                 <button
                                     class="bg-orange-500 p-4 rounded-3xl shadow-2xl transform transition-all active:scale-95 flex flex-col items-center min-w-[130px] border-2 border-white/50">
                                     <span
-                                        class="text-[10px] font-bold text-orange-100 uppercase mb-1 font-black">Machine
-                                        Café</span>
+                                        class="text-[10px] font-bold text-orange-100 uppercase mb-1 font-black">Coffee
+                                        Maker</span>
                                     <span
-                                        class="bg-white text-orange-600 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider">Prêt</span>
+                                        class="bg-white text-orange-600 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider">Ready</span>
                                 </button>
                                 <div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20">
-                                    <p class="text-[10px] text-white font-bold text-center">Consommation: <span
+                                    <p class="text-[10px] text-white font-bold text-center">Usage: <span
                                             class="text-orange-400">0.8 kWh</span></p>
                                 </div>
                             </div>
@@ -201,7 +206,7 @@
                 <div class="bg-white rounded-[2.5rem] p-8 shadow-xl border border-slate-100">
                     <h3
                         class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
-                        <span class="w-2 h-2 bg-indigo-500 rounded-full"></span> Statut Global
+                        <span class="w-2 h-2 bg-indigo-500 rounded-full"></span> Global Status
                     </h3>
                     <div class="grid grid-cols-2 gap-3">
                         <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-center">
@@ -209,7 +214,7 @@
                             <p class="text-2xl font-black text-slate-800"><span id="tempValue">--</span>°C</p>
                         </div>
                         <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 text-center">
-                            <p class="text-[10px] text-slate-500 font-bold uppercase mb-1">Humidité</p>
+                            <p class="text-[10px] text-slate-500 font-bold uppercase mb-1">Humidity</p>
                             <p class="text-2xl font-black text-slate-800"><span id="humidValue">--</span>%</p>
                         </div>
                     </div>
@@ -218,7 +223,7 @@
                 <div class="bg-white rounded-[2.5rem] p-8 shadow-xl border border-slate-100">
                     <h3
                         class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
-                        <span class="w-2 h-2 bg-orange-500 rounded-full"></span> Équipements
+                        <span class="w-2 h-2 bg-orange-500 rounded-full"></span> Devices
                     </h3>
                     <div class="space-y-3">
                         <div
@@ -226,8 +231,8 @@
                             <div class="flex items-center gap-3">
                                 <span class="text-xl">🛡️</span>
                                 <div>
-                                    <p class="font-bold text-slate-700 text-sm">Alarme</p>
-                                    <p class="text-[9px] font-bold text-emerald-500 uppercase tracking-tighter">Activée
+                                    <p class="font-bold text-slate-700 text-sm">Alarm</p>
+                                    <p class="text-[9px] font-bold text-emerald-500 uppercase tracking-tighter">Active
                                     </p>
                                 </div>
                             </div>
@@ -240,8 +245,8 @@
                             <div class="flex items-center gap-3">
                                 <span class="text-xl">🚿</span>
                                 <div>
-                                    <p class="font-bold text-slate-700 text-sm">Chauffe-eau</p>
-                                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">En attente
+                                    <p class="font-bold text-slate-700 text-sm">Water Heater</p>
+                                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">Standby
                                     </p>
                                 </div>
                             </div>
@@ -255,7 +260,7 @@
                 <button
                     class="w-full bg-red-50 hover:bg-red-100 border-2 border-red-200 p-6 rounded-[2rem] flex items-center justify-center gap-3 group transition-all">
                     <span class="text-2xl group-hover:scale-125 transition-transform">🚨</span>
-                    <span class="font-black text-red-600 uppercase tracking-widest text-sm">Arrêt d'Urgence</span>
+                    <span class="font-black text-red-600 uppercase tracking-widest text-sm">Emergency Stop</span>
                 </button>
             </div>
         </div>

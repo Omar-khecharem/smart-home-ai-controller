@@ -23,12 +23,6 @@ wheels/
 .installed.cfg
 *.egg
 
-# ML Models (large files)
-*.pkl
-*.joblib
-*.h5
-*.model
-
 # Environment variables
 .env
 .env.local
